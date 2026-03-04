@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Black Bolt IR Calculator</title>
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #181818;
+      padding: 30px;
+      border-radius: 20px;
+      width: 420px;
+      text-align: center;
+      border: 1px solid #00aaff;
+      box-shadow: 
+        0 0 10px #00aaff,
+        0 0 30px rgba(0,170,255,0.4);
+    }
+
+    h1 {
+      color: #00aaff;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+      background: #222;
+      color: white;
+      font-size: 16px;
+    }
+
+    button.calculate {
+      background: #00aaff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+      transition: 0.2s;
+    }
+
+    button.calculate:hover {
+      background: #008ecc;
+      transform: scale(1.05);
+    }
+
+    .quick-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: flex-end;
+    }
+
+.quick-buttons img {
+  max-width: 180px;   /* much bigger */
+  max-height: 270px;  /* keeps 2:3 ratio for card packs */
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 2px solid transparent;
+  box-shadow: 0 0 16px rgba(0,170,255,0.5);
+}
+
+.quick-buttons img:hover {
+  transform: scale(1.12);
+  border-color: #00aaff;
+}
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #00ffcc;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Black Bolt IR Calculator</h1>
+
+  <input type="number" id="packs" placeholder="Number of Packs">
+
+  <div class="quick-buttons">
+    <img src="pack.png" onclick="setPacks(1)" title="Single Pack">
+    <img src="booster_bundle.png" onclick="setPacks(6)" title="Booster Bundle (6)">
+    <img src="etb.png" onclick="setPacks(9)" title="Elite Trainer Box (9)">
+    <img src="booster_box.png" onclick="setPacks(30)" title="Booster Box (30)">
+    <img src="booster_case.png" onclick="setPacks(60)" title="Booster Case (60)">
+    <img src="booster_seal.png" onclick="setPacks(150)" title="Booster Seal (150)">
+  </div>
+
+  <input type="number" id="wanted" placeholder="IRs You Want">
+
+  <button class="calculate" onclick="calculate()">Calculate</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function setPacks(amount) {
+  document.getElementById("packs").value = amount;
+  calculate();
+}
+
+function calculate() {
+  let packs = parseFloat(document.getElementById("packs").value);
+  let wanted = parseFloat(document.getElementById("wanted").value);
+
+  if (!packs || !wanted) {
+    document.getElementById("result").innerText = "Enter valid numbers.";
+    return;
+  }
+
+  let p = (1/6) * (wanted / 69);
+  let probability = 1 - Math.pow((1 - p), packs);
+  animateResult(probability * 100);
+}
+
+// Animate percentage counting up
+function animateResult(target) {
+  let result = document.getElementById("result");
+  let current = 0;
+  let increment = target / 50;
+
+  let interval = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(interval);
+    }
+    result.innerText = "Chance: " + current.toFixed(2) + "%";
+  }, 15);
+}
+</script>
+
+</body>
+</html>
